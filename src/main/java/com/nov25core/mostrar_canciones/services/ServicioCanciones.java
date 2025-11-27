@@ -23,4 +23,10 @@ public class ServicioCanciones {
     public Cancion obtenerCancionPorId(Long id){
         return repositorioCanciones.findById(id).orElse(null);
     }
+
+    //Agregar canción
+    public Cancion agregarCancion(Cancion cancion) {
+        return repositorioCanciones.save(cancion);
+    }
+
 }

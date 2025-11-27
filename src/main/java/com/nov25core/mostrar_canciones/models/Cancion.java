@@ -11,6 +11,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "canciones")
@@ -18,10 +19,15 @@ public class Cancion {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Size(min = 5, message = "Debe contener al menos 5 caracteres.")
     private String titulo;
+    @Size(min = 3, message = "Debe contener al menos 3 caracteres.")
     private String artista;
+    @Size(min = 3, message = "Debe contener al menos 3 caracteres.")
     private String album;
+    @Size(min = 3, message = "Debe contener al menos 3 caracteres.")
     private String genero;
+    @Size(min = 3, message = "Debe contener al menos 3 caracteres.")
     private String idioma;
     @CreationTimestamp
     //solo insertar, no se puede modificar
@@ -31,7 +37,7 @@ public class Cancion {
     @UpdateTimestamp
     @Column(name="fecha_actualizacion")
     private LocalDate fechaActualizacion;
-    
+
     //Constructor vacio
     public Cancion() {
     }
